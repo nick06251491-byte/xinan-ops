@@ -28,7 +28,7 @@ h1{font-family:"Noto Serif TC",serif;font-size:30px;margin:0 0 6px;line-height:1
 .car{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .car-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .car-h h2{margin:0;font-family:"Noto Serif TC",serif;font-size:19px;overflow-wrap:anywhere}
-.badge{font-size:12px;white-space:nowrap;padding:2px 9px;border-radius:999px;background:var(--todo);color:var(--mute);font-variant-numeric:tabular-nums}
+.badge{align-self:flex-start;flex:none;font-size:12px;white-space:nowrap;padding:2px 9px;border-radius:999px;background:var(--todo);color:var(--mute);font-variant-numeric:tabular-nums}
 .badge.all{background:var(--done);color:var(--done-fg)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 @media(min-width:520px){.steps{grid-template-columns:repeat(7,1fr)}}
@@ -41,7 +41,7 @@ h1{font-family:"Noto Serif TC",serif;font-size:30px;margin:0 0 6px;line-height:1
 .who{display:flex;gap:8px;align-items:center;margin:0 0 16px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}
 .who select,.who input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:150px}
 .add{display:flex;gap:6px}
-.car-h .l{display:flex;gap:10px;align-items:center;min-width:0}
+.car-h .l{flex:1 1 0;display:flex;gap:10px;align-items:center;min-width:0}
 .av{width:52px;height:52px;border-radius:10px;border:1px solid var(--line);background:var(--todo);color:var(--gold);font:700 20px "Noto Serif TC",serif;display:grid;place-items:center;overflow:hidden;padding:0;cursor:pointer;flex:none}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
 .add .cam{background:var(--todo);color:var(--fg)}
@@ -74,7 +74,7 @@ h1{font-family:"Noto Serif TC",serif;font-size:30px;margin:0 0 6px;line-height:1
 .add button{font:inherit;background:var(--todo);color:var(--fg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap}
 .add button.go{background:var(--gold);color:var(--doing-fg);font-weight:700}
 .who select.need{border-color:var(--gold)}
-.meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.meta{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .meta .tag{margin-right:0}
 .plate{font:700 11.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:#f4f1e8;color:#1b1405;border:1px solid var(--gold);border-radius:4px;padding:0 6px;cursor:pointer;white-space:nowrap}
 .plate.none{background:none;color:var(--mute);border:1px dashed var(--line);font-weight:400;letter-spacing:0}
