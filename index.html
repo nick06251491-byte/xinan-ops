@@ -74,7 +74,9 @@ h1{font-family:"Noto Serif TC",serif;font-size:30px;margin:0 0 6px;line-height:1
 .add button{font:inherit;background:var(--todo);color:var(--fg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap}
 .add button.go{background:var(--gold);color:var(--doing-fg);font-weight:700}
 .who select.need{border-color:var(--gold)}
-.plate{font:700 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:#f4f1e8;color:#1b1405;border:1px solid var(--gold);border-radius:4px;padding:0 6px;cursor:pointer;white-space:nowrap}
+.meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.meta .tag{margin-right:0}
+.plate{font:700 11.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:#f4f1e8;color:#1b1405;border:1px solid var(--gold);border-radius:4px;padding:0 6px;cursor:pointer;white-space:nowrap}
 .plate.none{background:none;color:var(--mute);border:1px dashed var(--line);font-weight:400;letter-spacing:0}
 .tag{font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:4px}
 .price{font:700 20px "Noto Serif TC",serif;color:var(--gold)}
@@ -177,7 +179,7 @@ function render(){
     const av=el("button","av");av.type="button";av.dataset.id=c.id;av.dataset.a="av";av.setAttribute("aria-label",c.name+" 更換頭貼");
     const src=P.avatar?P.avatar.url:c.photo;
     if(src){const im=el("img");im.src=src;im.alt="";av.append(im)}else av.textContent=(c.name||"?").slice(0,1);
-    {const bo=brandOf(c);l.append(av,el("h2","",c.name||"未命名"));l.append(el("span","tag",bo.o+"・"+bo.b+(bo.s?"・"+bo.s:"")));const pl=el("button","plate"+(c.plate?"":" none"),c.plate||"+車牌");pl.type="button";pl.dataset.a="plate";pl.dataset.id=c.id;pl.setAttribute("aria-label",c.name+" 車牌");l.append(pl)}
+    {const bo=brandOf(c);l.append(av,el("h2","",c.name||"未命名"));const mt=el("div","meta");mt.append(el("span","tag",bo.o+"・"+bo.b+(bo.s?"・"+bo.s:"")));const pl=el("button","plate"+(c.plate?"":" none"),c.plate||"+車牌");pl.type="button";pl.dataset.a="plate";pl.dataset.id=c.id;pl.setAttribute("aria-label",c.name+" 車牌");mt.append(pl);l.append(mt)}
     h.append(l,el("span","badge"+(n===STEPS.length?" all":""),n+"/"+STEPS.length));
     const st=el("div","steps");
     for(const[k,name]of STEPS){const has=P.steps&&k in P.steps;const v=has?P.steps[k]:((c.steps||{})[k]||0);const b=el("button","st s"+v+(has?" pend":""),name);b.type="button";b.dataset.id=c.id;b.dataset.k=k;b.setAttribute("aria-label",c.name+" "+name+" "+LBL[v]+(has?"（待確認）":""));b.append(el("small","",has?LBL[v]+"?":LBL[v]));st.append(b)}
